@@ -10,6 +10,7 @@ import {
   FileText,
   Fuel,
   IdCard,
+  Landmark,
   LockKeyhole,
   MapPin,
   Settings2,
@@ -39,6 +40,7 @@ type InvoiceDetails = {
   fuelCells: string;
   fuelLevel: string;
   amount: string;
+  paymentMethod: "Bank transfer" | "Cash received" | "";
   invoiceDate: string;
 };
 
@@ -170,32 +172,36 @@ async function createInvoicePdf(details: InvoiceDetails & { fuelCellCount: numbe
   const margin = 18;
   const rightEdge = pageWidth - margin;
 
-  pdf.setFillColor(21, 43, 35);
+  pdf.setFillColor(237, 239, 237);
   pdf.rect(0, 0, pageWidth, 66, "F");
+  pdf.setDrawColor(173, 180, 174);
+  pdf.setLineWidth(0.5);
+  pdf.rect(margin, 12, rightEdge - margin, 39, "S");
 
-  pdf.setFillColor(201, 242, 123);
-  pdf.roundedRect(margin, 16, 13, 13, 3, 3, "F");
-  pdf.setDrawColor(21, 43, 35);
+  pdf.setFillColor(221, 224, 221);
+  pdf.setDrawColor(154, 162, 155);
+  pdf.roundedRect(margin + 3, 16, 13, 13, 3, 3, "FD");
+  pdf.setDrawColor(55, 64, 57);
   pdf.setLineWidth(0.9);
-  pdf.line(margin + 3, 24, margin + 10, 24);
-  pdf.line(margin + 4, 21, margin + 9, 21);
+  pdf.line(margin + 6, 24, margin + 13, 24);
+  pdf.line(margin + 7, 21, margin + 12, 21);
 
-  pdf.setTextColor(255, 255, 255);
+  pdf.setTextColor(39, 46, 40);
   pdf.setFont("helvetica", "bold");
   pdf.setFontSize(13);
   pdf.text("QHQ MOTORS", margin + 18, 21);
   pdf.setFont("helvetica", "normal");
   pdf.setFontSize(8);
-  pdf.setTextColor(201, 214, 206);
+  pdf.setTextColor(83, 91, 84);
   pdf.text("CAR RENTAL", margin + 18, 27);
 
   pdf.setFont("helvetica", "bold");
   pdf.setFontSize(24);
-  pdf.setTextColor(255, 255, 255);
+  pdf.setTextColor(39, 46, 40);
   pdf.text("INVOICE", rightEdge, 24, { align: "right" });
   pdf.setFont("helvetica", "normal");
   pdf.setFontSize(9);
-  pdf.setTextColor(201, 214, 206);
+  pdf.setTextColor(83, 91, 84);
   pdf.text(invoiceNumber, rightEdge, 33, { align: "right" });
   pdf.text(formatDate(details.invoiceDate), rightEdge, 42, { align: "right" });
 
@@ -258,6 +264,7 @@ async function createInvoicePdf(details: InvoiceDetails & { fuelCellCount: numbe
     ["Rental duration", `${details.totalDays} ${Number(details.totalDays) === 1 ? "day" : "days"}`],
     ["Rental time", details.rentalTime],
     ["Invoice date", formatDate(details.invoiceDate)],
+    ["Payment method", details.paymentMethod],
     [
       "Petrol level",
       details.car === "Alto"
@@ -289,8 +296,8 @@ async function createInvoicePdf(details: InvoiceDetails & { fuelCellCount: numbe
     for (let index = 0; index < details.fuelCellCount; index += 1) {
       const x = margin + index * (cellWidth + cellGap);
       const filled = index < Number(details.fuelCells);
-      pdf.setDrawColor(204, 215, 201);
-      pdf.setFillColor(filled ? 145 : 239, filled ? 180 : 243, filled ? 112 : 237);
+      pdf.setDrawColor(177, 181, 178);
+      pdf.setFillColor(filled ? 132 : 242, filled ? 136 : 243, filled ? 133 : 242);
       pdf.roundedRect(x, meterY, cellWidth, 2, 0.4, 0.4, "FD");
     }
     pdf.setFont("helvetica", "normal");
@@ -303,7 +310,7 @@ async function createInvoicePdf(details: InvoiceDetails & { fuelCellCount: numbe
     const centerX = rightEdge - 17;
     const centerY = meterY + 16;
     const radius = 12;
-    pdf.setDrawColor(187, 199, 183);
+    pdf.setDrawColor(170, 174, 171);
     pdf.setLineWidth(0.6);
     for (let index = 0; index < 16; index += 1) {
       const firstAngle = Math.PI - (index * Math.PI) / 16;
@@ -326,7 +333,7 @@ async function createInvoicePdf(details: InvoiceDetails & { fuelCellCount: numbe
       );
     }
     const needleAngle = Math.PI - (Math.PI * Number(details.fuelLevel)) / 100;
-    pdf.setDrawColor(41, 68, 54);
+    pdf.setDrawColor(57, 62, 58);
     pdf.setLineWidth(0.8);
     pdf.line(
       centerX,
@@ -334,7 +341,7 @@ async function createInvoicePdf(details: InvoiceDetails & { fuelCellCount: numbe
       centerX + 10 * Math.cos(needleAngle),
       centerY - 10 * Math.sin(needleAngle),
     );
-    pdf.setFillColor(201, 242, 123);
+    pdf.setFillColor(133, 138, 134);
     pdf.circle(centerX, centerY, 1.2, "F");
     pdf.setFont("helvetica", "normal");
     pdf.setFontSize(6);
@@ -344,8 +351,10 @@ async function createInvoicePdf(details: InvoiceDetails & { fuelCellCount: numbe
     amountTop = meterY + 27;
   }
 
-  pdf.setFillColor(244, 247, 242);
-  pdf.roundedRect(margin, amountTop, contentWidth, 36, 3, 3, "F");
+  pdf.setFillColor(238, 240, 238);
+  pdf.setDrawColor(173, 180, 174);
+  pdf.setLineWidth(0.45);
+  pdf.roundedRect(margin, amountTop, contentWidth, 36, 3, 3, "FD");
   pdf.setFont("helvetica", "normal");
   pdf.setFontSize(10);
   pdf.setTextColor(77, 91, 81);
@@ -393,6 +402,7 @@ function App() {
     fuelCells: "",
     fuelLevel: "50",
     amount: "",
+    paymentMethod: "",
     invoiceDate: initialDate,
   });
   const [fuelGaugeSettings, setFuelGaugeSettings] = useState(loadFuelGaugeDivisions);
@@ -437,8 +447,8 @@ function App() {
     const invalidFuelLevel = details.car === "Alto"
       ? !Number.isInteger(fuelCells) || fuelCells < 0 || fuelCells > fuelCellCount
       : !Number.isInteger(Number(details.fuelLevel)) || Number(details.fuelLevel) < 0 || Number(details.fuelLevel) > 100;
-    if (!customerName || !details.fatherName.trim() || !details.idCardNumber.trim() || !details.address.trim() || !details.city.trim() || !details.rentalTime || !details.invoiceDate || !Number.isInteger(totalDays) || totalDays < 1 || invalidFuelLevel || !Number.isFinite(amount) || amount <= 0) {
-      setError("Please complete the customer, rental, fuel level, date, and amount fields.");
+    if (!customerName || !details.fatherName.trim() || !details.idCardNumber.trim() || !details.address.trim() || !details.city.trim() || !details.rentalTime || !details.invoiceDate || !details.paymentMethod || !Number.isInteger(totalDays) || totalDays < 1 || invalidFuelLevel || !Number.isFinite(amount) || amount <= 0) {
+      setError("Please complete the customer, rental, fuel level, payment method, date, and amount fields.");
       return;
     }
 
@@ -740,17 +750,40 @@ function App() {
               </div>
             </div>
             <div className="field-group">
-              <label htmlFor="invoice-date">Invoice date <span className="required">*</span></label>
-              <div className="input-wrap">
-                <CalendarDays size={18} aria-hidden="true" />
-                <input
-                  id="invoice-date"
-                  type="date"
+              <label htmlFor="payment-method">Payment method <span className="required">*</span></label>
+              <div className="input-wrap select-wrap">
+                <Landmark size={18} aria-hidden="true" />
+                <select
+                  id="payment-method"
                   required
-                  value={details.invoiceDate}
-                  onChange={(event) => updateDetails("invoiceDate", event.target.value)}
-                />
+                  value={details.paymentMethod}
+                  onChange={(event) => {
+                    const method = event.target.value;
+                    if (method === "Bank transfer" || method === "Cash received") {
+                      updateDetails("paymentMethod", method);
+                    }
+                  }}
+                >
+                  <option value="">Select payment method</option>
+                  <option value="Bank transfer">Bank transfer</option>
+                  <option value="Cash received">Cash received</option>
+                </select>
+                <ChevronDown className="select-chevron" size={17} aria-hidden="true" />
               </div>
+            </div>
+          </div>
+
+          <div className="field-group date-field">
+            <label htmlFor="invoice-date">Invoice date <span className="required">*</span></label>
+            <div className="input-wrap">
+              <CalendarDays size={18} aria-hidden="true" />
+              <input
+                id="invoice-date"
+                type="date"
+                required
+                value={details.invoiceDate}
+                onChange={(event) => updateDetails("invoiceDate", event.target.value)}
+              />
             </div>
           </div>
 
@@ -808,6 +841,7 @@ function App() {
 
             <div className="paper-divider" />
             <div className="paper-details">
+              <div className="paper-detail-row"><span>Payment method</span><strong>{details.paymentMethod || "—"}</strong></div>
               <div className="paper-detail-row"><span>Vehicle</span><strong>{details.car}</strong></div>
               <div className="paper-detail-row">
                 <span>Rental duration</span>
