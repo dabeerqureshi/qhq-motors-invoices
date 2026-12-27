@@ -1,0 +1,37 @@
+{
+  "name": "qhq-motors-invoices",
+  "version": "1.0.0",
+  "description": "A simple, private invoice maker for QHQ Motors car rentals.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dabeerqureshi/qhq-motors-invoices.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "UNLICENSED",
+  "bugs": {
+    "url": "https://github.com/dabeerqureshi/qhq-motors-invoices/issues"
+  },
+  "homepage": "https://github.com/dabeerqureshi/qhq-motors-invoices#readme",
+  "dependencies": {
+    "jspdf": "^4.2.1",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
