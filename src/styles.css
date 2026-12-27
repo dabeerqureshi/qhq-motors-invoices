@@ -213,6 +213,21 @@ h1 > span { color: #748272; }
   background: transparent;
   font-size: 12px;
 }
+.input-wrap textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 68px;
+  resize: vertical;
+  border: 0;
+  outline: 0;
+  padding: 11px 12px;
+  color: #29392f;
+  background: transparent;
+  font-size: 12px;
+}
+.input-wrap textarea::placeholder { color: #aab2ab; }
+.textarea-wrap { align-items: flex-start; }
+.textarea-wrap > svg:first-child { margin-top: 13px; }
 .input-wrap input::placeholder { color: #aab2ab; }
 .input-wrap input[type="date"] { padding-right: 10px; color: #58665b; }
 .input-wrap select {
@@ -235,6 +250,82 @@ h1 > span { color: #748272; }
 .currency-prefix { padding-left: 12px; color: #6e7c70; font-size: 10px; font-weight: 700; }
 .amount-wrap input { padding-left: 7px; }
 .date-field { margin-top: 15px; }
+.fuel-level-preview, .paper-fuel-meter {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  color: #879287;
+  font-size: 8px;
+  font-weight: 700;
+}
+.fuel-gauge-cells { display: flex; flex: 1; gap: 2px; min-width: 0; }
+.fuel-cell { min-width: 2px; height: 7px; flex: 1; border-radius: 2px; background: #e5ebe2; }
+.fuel-cell.filled { background: #91b470; }
+.analog-fuel-control {
+  margin-top: 8px;
+  border: 1px solid #e4e9e3;
+  border-radius: 10px;
+  padding: 8px 12px 9px;
+  background: #fbfcfa;
+}
+.analog-gauge-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.analog-gauge { display: block; width: 150px; max-width: 70%; height: auto; overflow: visible; }
+.analog-gauge-arc { fill: none; stroke: #bbc7b7; stroke-width: 2; stroke-linecap: round; }
+.analog-gauge-tick { stroke: #839086; stroke-width: 1.5; stroke-linecap: round; }
+.analog-gauge-needle { stroke: #294436; stroke-width: 2.5; stroke-linecap: round; }
+.analog-gauge-hub { fill: var(--lime); stroke: #294436; stroke-width: 1.5; }
+.analog-gauge-label { fill: #718076; font: 700 8px "DM Sans", sans-serif; }
+.analog-gauge-row > strong { color: #34463a; font: 700 13px "Manrope", sans-serif; text-align: right; }
+.analog-gauge-row > strong small { display: block; margin-top: 3px; color: #89938a; font: 500 8px "DM Sans", sans-serif; }
+.fuel-range { width: 100%; margin: 1px 0 0; accent-color: #789858; cursor: pointer; }
+.fuel-range:focus-visible { outline: 3px solid rgba(145, 173, 114, .4); outline-offset: 3px; }
+.analog-range-labels { display: flex; justify-content: space-between; margin-top: 1px; color: #879287; font-size: 8px; }
+.paper-analog-meter { display: flex; justify-content: flex-end; margin-top: -5px; }
+.paper-analog-meter .analog-gauge { width: 92px; }
+.gauge-settings {
+  margin-top: 17px;
+  border: 1px solid #e8ede4;
+  border-radius: 10px;
+  padding: 11px 12px;
+  background: #fbfcfa;
+}
+.gauge-settings summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #526653;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 700;
+  list-style: none;
+}
+.gauge-settings summary::-webkit-details-marker { display: none; }
+.gauge-settings > p { margin: 9px 0 10px; color: #839086; font-size: 9px; line-height: 1.5; }
+.gauge-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 0;
+  border-top: 1px solid #edf0ec;
+  color: #435448;
+  font-size: 10px;
+  font-weight: 600;
+}
+.gauge-setting-input { display: flex; align-items: center; gap: 7px; color: #879287; font-size: 9px; }
+.gauge-setting-input input {
+  width: 56px;
+  height: 30px;
+  border: 1px solid #e2e8df;
+  border-radius: 7px;
+  padding: 0 7px;
+  color: #29392f;
+  background: #fff;
+  font-size: 11px;
+}
+.gauge-settings .field-hint { line-height: 1.5; }
+.settings-error { margin-top: 8px !important; color: #9b3939 !important; font-size: 10px !important; }
 
 .save-button {
   width: 100%;
@@ -339,11 +430,17 @@ h1 > span { color: #748272; }
 .paper-number strong { color: #58665b; font-size: 9px; font-weight: 600; }
 .paper-customer { display: grid; gap: 7px; margin-top: 15px; }
 .paper-customer strong { overflow-wrap: anywhere; color: #25382c; font: 700 15px "Manrope", sans-serif; }
+.paper-customer-info { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 10px; color: #647166; font-size: 8px; line-height: 1.4; }
+.paper-customer-info span { min-width: 0; overflow-wrap: anywhere; }
+.paper-customer-info span:nth-child(3) { grid-column: 1 / -1; }
+.paper-customer-info small { display: block; margin-bottom: 1px; color: #9aa49b; font-size: 7px; font-weight: 700; }
 .paper-divider { height: 1px; margin: 17px 0 14px; background: #edf0ec; }
 .paper-details { display: grid; gap: 13px; }
 .paper-detail-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 10px; }
 .paper-detail-row span { color: #839086; }
 .paper-detail-row strong { color: #34463a; font-weight: 600; text-align: right; }
+.paper-fuel-meter { margin-top: -5px; font-size: 7px; }
+.paper-fuel-meter .fuel-cell { height: 5px; }
 .paper-total {
   display: flex;
   align-items: center;
@@ -399,6 +496,7 @@ h1 > span { color: #748272; }
   .field-group label { font-size: 10px; }
   .input-wrap { min-height: 45px; }
   .input-wrap input, .input-wrap select { height: 43px; padding-left: 9px; font-size: 11px; }
+  .input-wrap textarea { padding: 10px 9px; font-size: 11px; }
   .input-wrap > svg:first-child { margin-left: 10px; }
   .currency-prefix { padding-left: 9px; font-size: 9px; }
   .input-suffix { padding-right: 9px; }
