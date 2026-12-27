@@ -380,8 +380,13 @@ async function createInvoicePdf(details: InvoiceDetails & { fuelCellCount: numbe
   pdf.text("Thank you for choosing QHQ Motors.", margin, footerLineY + 11);
   pdf.setFontSize(8);
   pdf.text("We appreciate your business.", margin, footerLineY + 18);
-  pdf.setTextColor(133, 146, 137);
-  pdf.text(invoiceNumber, rightEdge, footerLineY + 18, { align: "right" });
+  const signatureLineStart = rightEdge - 55;
+  pdf.setDrawColor(133, 139, 134);
+  pdf.setLineWidth(0.45);
+  pdf.line(signatureLineStart, footerLineY + 9, rightEdge, footerLineY + 9);
+  pdf.setFontSize(7);
+  pdf.setTextColor(83, 91, 84);
+  pdf.text("CUSTOMER SIGNATURE", rightEdge, footerLineY + 16, { align: "right" });
 
   const fileName = makeFileName(details.customerName, invoiceNumber);
   pdf.save(fileName);
@@ -880,6 +885,10 @@ function App() {
             <div className="paper-footer">
               <span>Thank you for choosing QHQ Motors.</span>
               <span>We appreciate your business.</span>
+            </div>
+            <div className="paper-signature">
+              <span aria-hidden="true" />
+              <small>Customer signature</small>
             </div>
           </div>
           <div className="preview-footnote">

@@ -471,6 +471,9 @@ h1 > span { color: #748272; }
 .paper-total small { color: #96a094; font-size: 7px; font-weight: 600; }
 .paper-total > strong { overflow-wrap: anywhere; color: var(--forest); font: 800 17px "Manrope", sans-serif; text-align: right; }
 .paper-footer { display: grid; gap: 4px; margin-top: 15px; color: #849087; font-size: 8px; }
+.paper-signature { display: grid; justify-items: end; gap: 5px; margin-top: 20px; color: #59615b; }
+.paper-signature > span { width: min(48%, 150px); border-bottom: 1px solid #858a86; }
+.paper-signature small { font-size: 8px; }
 .preview-footnote { display: flex; align-items: center; gap: 9px; margin: 14px 3px 0; color: #829085; font-size: 9px; line-height: 1.5; }
 .footnote-icon { width: 26px; height: 26px; border-radius: 8px; }
 
